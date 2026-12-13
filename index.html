@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN for Travel: Pay by the Week, $2.99 | RusVPN</title>
+<meta name="description" content="A VPN for travel that secures hotel and airport Wi-Fi. Change your VPN location in one tap. $2.99 for 7 days.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Public+Sans:wght@400;600;700&display=swap">
+<script>
+  // Motion (scroll reveals, plane, tilt) only when JS runs and the visitor allows it.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("motion");
+</script>
+<style>
+:root{
+  --night:#0F1B2D;
+  --night-2:#18294A;
+  --night-line:#2B3D5C;
+  --paper:#FFFFFF;
+  --mist:#EEF2F6;
+  --ink:#0F1B2D;
+  --slate:#4F5D73;
+  --on-night:#C5D0DF;
+  --red:#D71F28;
+  --red-dark:#B0161E;
+  --signal:#FFC83D;
+  --rule:#D5DCE5;
+  --control:#66738A;
+  --display:"Archivo", "Arial Narrow", Arial, sans-serif;
+  --body:"Public Sans", Arial, sans-serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --pad:clamp(72px,10vw,128px);
+  --gutter:clamp(16px,4vw,32px);
+  --overlap:clamp(96px,12vw,140px);
+  /* one type scale */
+  --fs-sm:14px;
+  --fs-body:16px;
+  --fs-lead:18px;
+  --fs-h3:22px;
+  --fs-h2:clamp(32px,4.2vw,52px);
+  --fs-num:clamp(48px,5.6vw,72px);
+  --fs-hero:clamp(44px,7.2vw,96px);
+  --condensed:70%;
+  --r-sm:10px;
+  --r-lg:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--fs-body)/1.6 var(--body);-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
+.on-night :focus-visible{outline-color:var(--signal)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-80px;z-index:50;background:var(--signal);color:var(--ink);padding:12px 18px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.02}
+h2{font-size:var(--fs-h2);font-stretch:var(--condensed);font-weight:800;letter-spacing:-.01em}
+h3{font-size:var(--fs-h3);font-stretch:90%;font-weight:700;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--gutter)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:var(--red);color:#fff;text-decoration:none;padding:12px 26px;border-radius:var(--r-sm);border:0;font:700 var(--fs-body)/1.2 var(--body);cursor:pointer;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:var(--red-dark);transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-quiet:hover{background:var(--ink);color:#fff}
+@media (prefers-reduced-motion:reduce){.btn,.btn:hover{transition:none;transform:none}}
+
+/* ---------- top trip progress ---------- */
+.trip{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;pointer-events:none}
+.trip span{display:block;height:100%;background:var(--red);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:0;z-index:30;background:var(--night);color:#fff;transition:background .3s,color .3s,box-shadow .3s}
+.site-head.solid{background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 1px 0 var(--rule);backdrop-filter:blur(8px)}
+.site-head.solid :focus-visible{outline-color:var(--red)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px}
+.logo{font-family:var(--display);font-stretch:100%;font-weight:800;font-size:26px;text-decoration:none;letter-spacing:-.02em;display:inline-flex;align-items:center;min-height:44px}
+.logo span{color:#FF5A61}
+.site-head.solid .logo span{color:var(--red)}
+.nav ul{list-style:none;display:flex;gap:8px;align-items:center;margin:0;padding:0}
+.nav a.link{text-decoration:none;font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px}
+.nav a.link:hover{text-decoration:underline;text-underline-offset:4px}
+.nav .btn{min-height:44px;padding:10px 18px}
+@media (max-width:640px){.nav .hide-sm{display:none}}
+
+/* ---------- hero ---------- */
+.hero{background:var(--night);color:#fff;position:relative;padding:clamp(16px,3vw,32px) 0 0}
+.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 500px at 85% 10%,rgba(255,90,97,.18),transparent 60%),
+  radial-gradient(700px 500px at 0% 100%,rgba(255,200,61,.08),transparent 60%);pointer-events:none}
+.hero-dots{position:absolute;inset:auto 0 0 0;height:70%;opacity:.22;pointer-events:none}
+.hero .wrap{position:relative}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.hero-top h1{grid-column:1/-1}
+.hero h1{font-size:var(--fs-hero);font-stretch:var(--condensed);font-weight:800;letter-spacing:-.015em;line-height:.88}
+.hero h1 .line{display:block}
+.motion .hero h1 .line{animation:rise .9s var(--ease) both}
+.motion .hero h1 .line:nth-child(2){animation-delay:.12s}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.hero-lede{grid-column:2;font-size:var(--fs-lead);line-height:1.5;color:var(--on-night);max-width:36ch}
+.motion .hero-lede{animation:rise .9s var(--ease) both .25s}
+@media (max-width:860px){.hero-top{grid-template-columns:1fr;gap:20px}.hero-lede{grid-column:1}}
+
+/* boarding pass */
+.pass-stage{margin-top:clamp(32px,5vw,56px);margin-bottom:calc(var(--overlap) * -1);position:relative;z-index:2;perspective:1400px}
+.pass{display:grid;grid-template-columns:1fr 310px;transform-style:preserve-3d;
+  transform:translateY(var(--py,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .25s ease-out;filter:drop-shadow(0 30px 50px rgba(15,27,45,.28))}
+.motion .pass-stage{animation:issue 1s var(--ease) both .35s}
+@keyframes issue{from{opacity:0;transform:translateY(60px) rotateX(14deg)}to{opacity:1;transform:none}}
+.pass-main,.pass-stub{background:var(--paper);color:var(--ink);position:relative}
+.pass-main{border-radius:var(--r-lg) 0 0 var(--r-lg);padding:clamp(20px,3vw,30px) clamp(20px,3vw,36px)}
+.pass-stub{border-radius:0 var(--r-lg) var(--r-lg) 0;padding:28px 30px 30px;display:flex;flex-direction:column;gap:12px;border-left:2px dashed var(--rule)}
+.pass-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.pass-head .logo{font-size:20px;min-height:0}
+.pass-head .logo span{color:var(--red)}
+.pass-head p{font-size:var(--fs-sm);font-weight:700;color:var(--slate)}
+.route{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:20px;padding:22px 0 20px}
+.field-label{display:block;font-size:var(--fs-sm);color:var(--slate);margin-bottom:2px}
+.code{position:relative;border-radius:var(--r-sm);padding:6px 8px;margin:-6px -8px;transition:background .2s}
+.code:hover{background:var(--mist)}
+.code select{appearance:none;-webkit-appearance:none;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.code-big{display:block;font-family:var(--display);font-stretch:var(--condensed);font-weight:800;font-size:var(--fs-num);line-height:.85;letter-spacing:.01em}
+.code-city{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:6px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.code-city::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px)}
+.code:focus-within{outline:3px solid var(--red);outline-offset:2px}
+.route-to{text-align:right}
+.route-to .code-city{justify-content:flex-end}
+.flight{width:100%;height:110px;align-self:center;overflow:visible}
+.flight .arc{fill:none;stroke:var(--rule);stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round}
+.flight .arc-done{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
+.flight .dot{fill:var(--ink)}
+.flight .plane{fill:var(--red)}
+.pass-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;border-top:1px solid var(--rule)}
+.pass-grid > *{padding:16px 16px 0 0}
+.pass-grid > * + *{padding-left:18px;border-left:1px solid var(--rule)}
+.pass-grid strong{display:block;font-size:var(--fs-body);line-height:1.35}
+fieldset.length-set{border:0;margin:0;min-width:0}
+.length{display:flex;gap:6px;flex-wrap:wrap}
+.length label{position:relative;cursor:pointer}
+.length input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.length span{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-sm);box-shadow:inset 0 0 0 2px var(--control);font-weight:700;font-size:var(--fs-sm);transition:background .2s,color .2s}
+.length label:hover span{box-shadow:inset 0 0 0 2px var(--ink)}
+.length input:checked + span{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.length input:focus-visible + span{outline:3px solid var(--red);outline-offset:2px}
+.server-note{margin-top:18px;font-size:var(--fs-body);font-weight:700;color:var(--slate);display:flex;align-items:center;gap:10px}
+.server-note svg{flex:none}
+.fare{font-family:var(--display);font-stretch:var(--condensed);font-weight:800;font-size:var(--fs-num);line-height:.86;letter-spacing:-.01em}
+.motion .fare.bump{animation:bump .45s var(--ease)}
+@keyframes bump{0%{transform:translateY(14px);opacity:.2}100%{transform:none;opacity:1}}
+.stub-terms{font-size:var(--fs-sm);color:var(--slate);min-height:2.6em}
+.stub-cta{width:100%;margin-top:auto}
+.stub-alt{display:flex;align-items:center;justify-content:center;min-height:44px;font-weight:700}
+.stub-note{font-size:var(--fs-sm);color:var(--slate);text-align:center}
+.barcode{height:44px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 9px,var(--ink) 9px 12px,transparent 12px 14px);border-radius:2px;opacity:.9}
+
+@media (max-width:960px){
+  .pass{grid-template-columns:1fr}
+  .pass-main{border-radius:var(--r-lg) var(--r-lg) 0 0}
+  .pass-stub{border-radius:0 0 var(--r-lg) var(--r-lg);border-left:0;border-top:2px dashed var(--rule)}
+  .barcode{display:none}
+  .pass-grid{grid-template-columns:1fr 1fr}
+  .pass-grid > :first-child{grid-column:1/-1;padding-bottom:16px}
+  .pass-grid > :nth-child(2){padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  .pass-grid > :nth-child(3){border-top:1px solid var(--rule)}
+  .stub-terms{min-height:0}
+}
+@media (max-width:400px){
+  .pass-grid{grid-template-columns:1fr}
+  .pass-grid > :nth-child(3){padding-left:0;border-left:0}
+}
+@media (max-width:600px){
+  .pass-stub{padding:20px}
+  .pass-head p{display:none}
+  .route{gap:6px}
+  .flight{height:70px}
+}
+
+/* ---------- trust row (sits under the pass) ---------- */
+.trust{padding:calc(var(--overlap) + clamp(32px,4vw,48px)) 0 0}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 32px;font-weight:700}
+.trust li{display:flex;align-items:center;gap:10px}
+.trust li svg{flex:none}
+
+section.block{padding:var(--pad) 0 0}
+.section-head{max-width:720px;margin-bottom:clamp(32px,4vw,56px)}
+.section-head p{margin-top:16px;color:var(--slate);font-size:var(--fs-lead)}
+
+/* ---------- why: sticky story ---------- */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,72px);align-items:start}
+.story-visual{position:sticky;top:120px}
+.scene-card{background:var(--mist);border-radius:var(--r-lg);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.scene{width:88%;height:88%;overflow:visible}
+.scene .link{stroke:var(--control);stroke-width:2;stroke-dasharray:4 6;fill:none;transition:opacity .5s,stroke .5s}
+.scene .node circle{fill:#fff;stroke:var(--control);stroke-width:2;transition:stroke .5s,fill .5s}
+.scene .node path{fill:none;stroke:var(--control);stroke-width:2;stroke-linecap:round}
+.scene .router circle{fill:var(--ink)}
+.scene .router path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round}
+.scene .you rect{fill:var(--ink)}
+.scene .you .screen{fill:#fff}
+.scene .risk{stroke:var(--red);fill:none;stroke-width:2.5;stroke-dasharray:5 6}
+.scene .layer{opacity:0;transition:opacity .5s}
+.scene .tunnel{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round;stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);transition:stroke-dashoffset 1s var(--ease)}
+.scene .tunnel-core{fill:none;stroke:var(--signal);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:3 8;opacity:0;transition:opacity .4s .7s}
+.scene .lock{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .4s .8s,transform .5s var(--ease) .8s}
+.scene .lock rect{fill:var(--signal);stroke:var(--ink);stroke-width:2}
+.scene .lock path{fill:none;stroke:var(--ink);stroke-width:3}
+.scene .end circle{fill:var(--red)}
+.scene .end path{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.scene .end .house{opacity:0;transition:opacity .4s}
+.scene .end .shield{transition:opacity .4s}
+.scene[data-state="0"] .layer-0,.scene[data-state="1"] .layer-1,.scene[data-state="2"] .layer-2{opacity:1}
+.scene[data-state="0"] .layer-0 .node circle{stroke:var(--red)}
+.scene[data-state="2"] .end .house{opacity:1}
+.scene[data-state="2"] .end .shield{opacity:0}
+.scene.fixed .tunnel{stroke-dashoffset:0}
+.scene.fixed .tunnel-core{opacity:1}
+.scene.fixed .lock{opacity:1;transform:none}
+.scene.fixed .risk-line{opacity:.25}
+.motion .scene.fixed .tunnel-core{animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.motion .scene[data-state="1"] .fake{animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.story-dots{position:absolute;left:24px;bottom:22px;display:flex;gap:8px}
+.story-dots span{width:28px;height:4px;border-radius:2px;background:var(--rule);transition:background .3s}
+.story-dots span.on{background:var(--ink)}
+
+.story-items{display:flex;flex-direction:column}
+.story-item{min-height:30vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0;border-top:1px solid var(--rule);opacity:.35;transition:opacity .4s}
+.story-item:first-of-type{border-top:0}
+html:not(.motion) .story-item,.story-item.active{opacity:1}
+.story-item .risk-text{margin-top:12px;font-size:var(--fs-lead);color:var(--slate);display:flex;gap:12px;align-items:flex-start}
+.story-item .fix-text{margin-top:10px;font-size:var(--fs-lead);font-weight:700;display:flex;gap:12px;align-items:flex-start}
+.story-item svg{flex:none;margin-top:4px}
+@media (max-width:900px){
+  .story{grid-template-columns:1fr;gap:8px}
+  .story-visual{position:static}
+  .scene-card{aspect-ratio:4/3;max-width:520px;margin:0 auto}
+  .story-item{min-height:0;padding:24px 0;opacity:1}
+}
+
+/* ---------- steps: scroll-linked route ---------- */
+.steps-wrap{position:relative}
+.steps-track{position:absolute;left:0;right:0;top:26px;height:4px;background:var(--rule);border-radius:2px}
+.steps-fill{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--red);border-radius:2px;transform-origin:0 50%;transform:scaleX(var(--s,0))}
+.steps-plane{position:absolute;top:-14px;left:calc(var(--s,0) * 100%);transform:translateX(-50%);width:32px;height:32px}
+.steps-plane path{fill:var(--red)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+.steps li{display:flex;flex-direction:column;gap:6px}
+.stop{width:56px;height:56px;border-radius:50%;background:var(--paper);border:3px solid var(--rule);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:var(--fs-h3);margin-bottom:16px;transition:border-color .3s,background .3s,color .3s}
+.steps li.reached .stop{border-color:var(--red);background:var(--red);color:#fff}
+.steps p{color:var(--slate)}
+html:not(.motion) .steps li .stop{border-color:var(--red)}
+@media (max-width:820px){
+  .steps{grid-template-columns:1fr;gap:40px}
+  .steps-track{left:26px;right:auto;top:0;bottom:0;width:4px;height:auto}
+  .steps-fill{transform-origin:50% 0;transform:scaleY(var(--s,0))}
+  .steps-plane{left:-14px;top:calc(var(--s,0) * 100%);transform:translateY(-50%) rotate(90deg)}
+  .steps li{display:grid;grid-template-columns:56px 1fr;column-gap:24px}
+  .steps li .stop{grid-row:span 2;margin:0}
+}
+
+/* ---------- locations: dot map ---------- */
+.loc{display:grid;grid-template-columns:.9fr 1.4fr;gap:56px;align-items:center}
+.loc-lede{margin-top:16px;font-size:var(--fs-lead);color:var(--slate);max-width:40ch}
+.regions{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.regions button{font:700 var(--fs-sm)/1 var(--body);min-height:44px;padding:0 16px;border-radius:var(--r-sm);border:0;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 2px var(--control);cursor:pointer;transition:background .2s,color .2s}
+.regions button:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.regions button[aria-pressed="true"]{background:var(--ink);color:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+.map-card{background:var(--night);border-radius:var(--r-lg);padding:28px 24px 20px;color:var(--on-night)}
+.map{width:100%;height:auto;display:block}
+.map circle{fill:#3A4F72;transition:fill .35s,r .35s}
+.map circle.hot{fill:var(--signal)}
+.motion .map circle{opacity:0}
+.motion .map.in circle{opacity:1;transition:opacity .5s ease-out,fill .35s;transition-delay:calc(var(--d) * 1ms),0s}
+.map-card figcaption{margin-top:12px;font-size:var(--fs-sm);color:var(--on-night)}
+@media (max-width:900px){.loc{grid-template-columns:1fr;gap:32px}}
+
+/* ---------- plans ---------- */
+.plans{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px;align-items:stretch}
+.plan{background:var(--paper);border-radius:var(--r-lg);padding:30px;display:flex;flex-direction:column;gap:10px;box-shadow:inset 0 0 0 2px var(--rule);transition:transform .3s var(--ease),box-shadow .3s}
+.plan:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 2px var(--ink),0 24px 40px -20px rgba(15,27,45,.35)}
+.plan.feature{background:var(--night);color:#fff;box-shadow:none}
+.plan.feature p{color:var(--on-night)}
+.plan.feature .price{color:#fff}
+.plan.feature:hover{box-shadow:0 24px 40px -16px rgba(15,27,45,.55)}
+.plan-name{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.plan .tag{background:var(--signal);color:var(--ink);font-weight:700;font-size:var(--fs-sm);padding:5px 12px;border-radius:999px}
+.plan .price{font-family:var(--display);font-stretch:var(--condensed);font-weight:800;font-size:var(--fs-num);line-height:.9;margin-top:10px}
+.plan p{color:var(--slate)}
+.plan .price{color:var(--ink)}
+.plan .btn{margin-top:auto}
+.plan.feature .btn:focus-visible{outline-color:var(--signal)}
+.plans-note{margin-top:24px;font-weight:700}
+.motion .plans .plan.reveal{transform:translateY(60px) rotate(var(--rot,0deg))}
+.motion .plans .plan.reveal.in{transform:none}
+@media (max-width:680px){.plans{grid-template-columns:1fr}}
+@media (max-width:860px){.plan{padding:24px}}
+@media (prefers-reduced-motion:reduce){.plan,.plan:hover{transition:none;transform:none}}
+
+/* ---------- features ---------- */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,48px);margin:0;padding:0;list-style:none}
+.features li{display:flex;flex-direction:column;gap:6px}
+.features .ico{width:48px;height:48px;border-radius:var(--r-sm);background:var(--night);display:flex;align-items:center;justify-content:center;margin-bottom:12px;transition:transform .4s var(--ease),background .3s}
+.features li:hover .ico{transform:rotate(-8deg) scale(1.06);background:var(--red)}
+.features .ico svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.features p{color:var(--slate)}
+@media (max-width:860px){.features{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.features{grid-template-columns:1fr}}
+
+/* ---------- proof ---------- */
+.proof-band{padding:var(--pad) 0 0}
+.proof{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:48px;align-items:start}
+.proof > div,.proof figure{border-top:1px solid var(--rule);padding-top:20px;margin:0}
+.proof strong{display:block;font-family:var(--display);font-stretch:90%;font-weight:700;font-size:var(--fs-h3);line-height:1.2}
+.proof p{margin-top:10px;color:var(--slate)}
+.proof blockquote{margin:0;font-family:var(--display);font-stretch:90%;font-size:var(--fs-h3);font-weight:700;line-height:1.2}
+.proof figcaption{margin-top:12px;color:var(--slate)}
+@media (max-width:860px){.proof{grid-template-columns:1fr 1fr;gap:36px}.proof figure{grid-column:1/-1}}
+@media (max-width:560px){.proof{grid-template-columns:1fr}}
+
+/* ---------- faq ---------- */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.4fr;gap:56px;align-items:start}
+.faq-grid .section-head{position:sticky;top:120px}
+.faq{border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 56px 24px 0;font-weight:700;font-size:var(--fs-lead);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:8px;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;background:var(--mist) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 16h12M16 10v12' stroke='%230F1B2D' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center/32px no-repeat;transition:transform .3s var(--ease),background-color .3s}
+.faq summary:hover::after{background-color:var(--signal)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .answer{overflow:hidden}
+.faq .answer p{padding:0 56px 24px 0;color:var(--slate);max-width:62ch}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr;gap:0}.faq-grid .section-head{margin-bottom:24px}.faq-grid .section-head{position:static}}
+@media (prefers-reduced-motion:reduce){.faq summary::after{transition:none}}
+
+/* ---------- closing ---------- */
+.closing{background:var(--night);color:#fff;margin-top:var(--pad);padding:var(--pad) 0 clamp(56px,7vw,96px);position:relative;overflow:hidden}
+.closing-route{position:absolute;left:0;right:0;top:40px;width:100%;height:160px;pointer-events:none}
+.closing-route path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:calc(var(--len) * (1 - var(--c,0)))}
+.closing .wrap{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
+.closing h2{max-width:14ch}
+.closing .btn{min-height:56px;padding:14px 28px}
+.closing :focus-visible{outline-color:var(--signal)}
+footer{background:var(--night);color:var(--on-night);font-size:var(--fs-sm)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding-top:0;padding-bottom:28px}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 8px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:#fff}
+footer :focus-visible{outline-color:var(--signal)}
+
+/* ---------- scroll reveals ---------- */
+.motion .reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease-out,transform .8s var(--ease);transition-delay:calc(var(--i,0) * 110ms)}
+.motion .reveal.in{opacity:1;transform:none}
+
+@media (forced-colors:active){
+  .length input:checked + span,.regions button[aria-pressed="true"]{outline:3px solid CanvasText}
+  .trip,.hero-bg{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="trip" aria-hidden="true"><span id="trip-bar"></span></div>
+
+<header class="site-head on-night" id="site-head">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="logo" href="#" aria-label="RusVPN home">Rus<span>VPN</span></a>
+      <ul>
+        <li class="hide-sm"><a class="link" href="#plans">Pricing</a></li>
+        <li class="hide-sm"><a class="link" href="#faq">FAQ</a></li>
+        <li><a class="btn" href="#plans">Get a week pass</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero on-night" aria-labelledby="hero-title" id="hero">
+  <div class="hero-bg" aria-hidden="true"><svg class="hero-dots" id="hero-dots" focusable="false"></svg></div>
+  <div class="wrap">
+    <div class="hero-top">
+      <h1 id="hero-title"><span class="line">Travelling for a week?</span> <span class="line">Pay for a week.</span></h1>
+      <p class="hero-lede">A VPN for travel that keeps hotel and airport Wi-Fi safe and your home apps working abroad. No yearly lock-in.</p>
+    </div>
+
+    <div class="pass-stage" id="pass-stage">
+      <div class="pass" id="pass" role="group" aria-label="Build your pass">
+        <div class="pass-main">
+          <div class="pass-head">
+            <span class="logo" aria-hidden="true">Rus<span>VPN</span></span>
+            <p>VPN for travel</p>
+          </div>
+
+          <div class="route">
+            <div class="code">
+              <span class="field-label">Home</span>
+              <span class="code-big" id="from-code" aria-hidden="true">LON</span>
+              <span class="code-city" id="from-city" aria-hidden="true">London</span>
+              <select id="from" aria-label="Home city"></select>
+            </div>
+            <svg class="flight" id="flight" viewBox="0 0 400 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path class="arc" id="arc" d="M10 92 Q200 -30 390 92"/>
+              <path class="arc-done" id="arc-done" d="M10 92 Q200 -30 390 92"/>
+              <circle class="dot" cx="10" cy="92" r="5"/>
+              <circle class="dot" cx="390" cy="92" r="5"/>
+            </svg>
+            <div class="code route-to">
+              <span class="field-label">Trip</span>
+              <span class="code-big" id="to-code" aria-hidden="true">DPS</span>
+              <span class="code-city" id="to-city" aria-hidden="true">Bali</span>
+              <select id="to" aria-label="Where you are travelling"></select>
+            </div>
+          </div>
+
+          <div class="pass-grid">
+            <fieldset class="length-set">
+              <legend class="sr-only">Plan</legend>
+              <div class="length">
+                <label><input type="radio" name="len" value="week" checked><span>Week pass</span></label>
+                <label><input type="radio" name="len" value="month"><span>1 Month</span></label>
+                <label><input type="radio" name="len" value="year"><span>1 Year</span></label>
+              </div>
+            </fieldset>
+            <div><strong>No activity logs</strong></div>
+            <div><strong>700+ servers, 90+ countries</strong></div>
+          </div>
+
+          <p class="server-note">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="#D71F28" stroke-width="2" stroke-linejoin="round"/></svg>
+            Pick a server at home in one tap.
+          </p>
+        </div>
+
+        <div class="pass-stub">
+          <p class="fare" id="fare">$2.99</p>
+          <p class="stub-terms" id="stub-terms">7 days, every feature. Ends on its own.</p>
+          <a class="btn stub-cta" id="stub-cta" href="#plans">Get a week pass – $2.99</a>
+          <a class="stub-alt" href="#plans">Try free first</a>
+          <p class="stub-note" id="stub-note">Ends on its own · No activity logs</p>
+          <div class="barcode" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <p class="sr-only" id="pass-status" aria-live="polite"></p>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <ul aria-label="Trust">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#D71F28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No-log policy audited by [AUDITOR]</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#D71F28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>App Store rating [X.X]</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#D71F28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>7-day free trial</li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#D71F28" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>700+ servers, 90+ countries</li>
+    </ul>
+  </div>
+</div>
+
+<section class="block" aria-labelledby="why-title">
+  <div class="wrap">
+    <div class="section-head reveal"><h2 id="why-title">Why use a VPN when you travel</h2></div>
+    <div class="story">
+      <div class="story-visual" aria-hidden="true">
+        <div class="scene-card">
+          <svg class="scene" id="scene" data-state="0" viewBox="0 0 400 400" focusable="false">
+            <!-- shared hotel network -->
+            <g class="layer layer-0">
+              <g class="risk-line">
+                <line class="link" x1="200" y1="140" x2="70" y2="70"/><line class="link" x1="200" y1="140" x2="330" y2="70"/>
+                <line class="link" x1="200" y1="140" x2="50" y2="190"/><line class="link" x1="200" y1="140" x2="350" y2="190"/>
+                <line class="link" x1="200" y1="140" x2="200" y2="40"/>
+              </g>
+              <g class="node"><circle cx="70" cy="70" r="20"/><path d="M63 76v-4a7 7 0 0 1 14 0v4M70 63a4 4 0 1 0 0 .1"/></g>
+              <g class="node"><circle cx="330" cy="70" r="20"/><path d="M323 76v-4a7 7 0 0 1 14 0v4M330 63a4 4 0 1 0 0 .1"/></g>
+              <g class="node"><circle cx="50" cy="190" r="20"/><path d="M43 196v-4a7 7 0 0 1 14 0v4M50 183a4 4 0 1 0 0 .1"/></g>
+              <g class="node"><circle cx="350" cy="190" r="20"/><path d="M343 196v-4a7 7 0 0 1 14 0v4M350 183a4 4 0 1 0 0 .1"/></g>
+              <g class="node"><circle cx="200" cy="40" r="20"/><path d="M193 46v-4a7 7 0 0 1 14 0v4M200 33a4 4 0 1 0 0 .1"/></g>
+            </g>
+            <!-- fake hotspot -->
+            <g class="layer layer-1">
+              <line class="risk risk-line" x1="200" y1="300" x2="70" y2="150"/>
+              <g class="fake">
+                <circle cx="70" cy="150" r="30" fill="#fff" stroke="#D71F28" stroke-width="3"/>
+                <path d="M56 150a20 20 0 0 1 28 0M61 157a12 12 0 0 1 18 0" fill="none" stroke="#D71F28" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="70" cy="164" r="3" fill="#D71F28"/>
+              </g>
+            </g>
+            <!-- banking app flag -->
+            <g class="layer layer-2">
+              <rect x="40" y="60" width="96" height="130" rx="14" fill="#fff" stroke="#66738A" stroke-width="2"/>
+              <rect x="56" y="84" width="64" height="10" rx="5" fill="#D5DCE5"/>
+              <rect x="56" y="102" width="44" height="10" rx="5" fill="#D5DCE5"/>
+              <circle cx="88" cy="150" r="18" fill="#D71F28" class="risk-line"/>
+              <path d="M88 140v12M88 158v.5" stroke="#fff" stroke-width="3.5" stroke-linecap="round" class="risk-line"/>
+            </g>
+            <!-- router -->
+            <g class="router"><circle cx="200" cy="140" r="30"/><path d="M186 140a20 20 0 0 1 28 0M191 147a12 12 0 0 1 18 0"/><circle cx="200" cy="154" r="3" fill="#fff"/></g>
+            <!-- tunnel from you to the server -->
+            <path class="tunnel" id="tunnel" d="M230 318 C 290 318, 300 250, 340 250"/>
+            <path class="tunnel-core" d="M230 318 C 290 318, 300 250, 340 250"/>
+            <g class="lock"><rect x="270" y="282" width="26" height="22" rx="4"/><path d="M276 282v-6a7 7 0 0 1 14 0v6"/></g>
+            <g class="end">
+              <circle cx="350" cy="250" r="28"/>
+              <path class="shield" d="M350 236l12 5v8c0 8-5 13-12 16-7-3-12-8-12-16v-8z"/>
+              <path class="house" d="M338 252l12-10 12 10v12h-8v-7h-8v7h-8z"/>
+            </g>
+            <!-- you -->
+            <g class="you"><rect x="160" y="290" width="80" height="52" rx="6"/><rect class="screen" x="168" y="297" width="64" height="38" rx="3"/><rect x="146" y="342" width="108" height="8" rx="4"/></g>
+          </svg>
+          <div class="story-dots"><span class="on"></span><span></span><span></span></div>
+        </div>
+      </div>
+      <div class="story-items">
+        <div class="story-item" data-step="0">
+          <h3>Hotel Wi-Fi</h3>
+          <p class="risk-text"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#D71F28"/><path d="M12 7v6M12 16.5v.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>Everyone on the floor shares one network.</p>
+          <p class="fix-text"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#0F1B2D"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#FFC83D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Your connection is encrypted on every network.</p>
+        </div>
+        <div class="story-item" data-step="1">
+          <h3>Airports and cafés</h3>
+          <p class="risk-text"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#D71F28"/><path d="M12 7v6M12 16.5v.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>Free hotspots are easy to fake.</p>
+          <p class="fix-text"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#0F1B2D"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#FFC83D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Connect RusVPN before you browse.</p>
+        </div>
+        <div class="story-item" data-step="2">
+          <h3>Your apps from home</h3>
+          <p class="risk-text"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#D71F28"/><path d="M12 7v6M12 16.5v.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>Banking apps flag logins from abroad.</p>
+          <p class="fix-text"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#0F1B2D"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#FFC83D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Pick a server at home in one tap.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-head reveal"><h2 id="how-title">Ready before you board</h2></div>
+    <div class="steps-wrap" id="steps-wrap">
+      <div class="steps-track" aria-hidden="true">
+        <div class="steps-fill"></div>
+        <svg class="steps-plane" viewBox="0 0 32 32" focusable="false"><path d="M30 16c0-1.1-.9-2-2-2h-8.2L13 3h-3l3.6 11H7.4L5 11H2l1.7 5L2 21h3l2.4-3h6.2L10 29h3l6.8-11H28c1.1 0 2-.9 2-2z"/></svg>
+      </div>
+      <ol class="steps" id="steps">
+        <li><span class="stop" aria-hidden="true">1</span><h3>Download</h3><p>iPhone, Windows or macOS.</p></li>
+        <li><span class="stop" aria-hidden="true">2</span><h3>Pick a week pass</h3><p>$2.99, paid once.</p></li>
+        <li><span class="stop" aria-hidden="true">3</span><h3>Tap connect</h3><p>We pick the fastest server.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="loc-title">
+  <div class="wrap loc">
+    <div class="reveal">
+      <h2 id="loc-title">Change your VPN location in one tap</h2>
+      <p class="loc-lede">700+ servers in 90+ countries. Pick a country and we place you on the fastest server in it.</p>
+      <div class="regions" role="group" aria-label="Highlight a region on the map">
+        <button type="button" data-region="na" aria-pressed="false">North America</button>
+        <button type="button" data-region="sa" aria-pressed="false">South America</button>
+        <button type="button" data-region="eu" aria-pressed="true">Europe</button>
+        <button type="button" data-region="as" aria-pressed="false">Asia</button>
+        <button type="button" data-region="af" aria-pressed="false">Africa</button>
+        <button type="button" data-region="oc" aria-pressed="false">Oceania</button>
+      </div>
+    </div>
+    <figure class="map-card reveal" style="--i:1;margin:0">
+      <svg class="map" id="map" viewBox="0 0 360 140" role="img" aria-label="World map with server locations" focusable="false"></svg>
+      <figcaption>World map with server locations</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="block" id="plans" aria-labelledby="plans-title">
+  <div class="wrap">
+    <div class="section-head reveal"><h2 id="plans-title">Pay for the trip, not the year</h2></div>
+    <div class="plans">
+      <div class="plan feature reveal" style="--i:0;--rot:-3deg" data-plan="week">
+        <div class="plan-name"><h3>Week pass</h3><span class="tag">For this trip</span></div>
+        <p class="price" data-count="2.99">$2.99</p>
+        <p>7 days, every feature. Ends on its own.</p>
+        <a class="btn" href="#">Get a week pass</a>
+      </div>
+      <div class="plan reveal" style="--i:1;--rot:2deg" data-plan="month">
+        <div class="plan-name"><h3>1 Month</h3></div>
+        <p class="price" data-count="7.99">$7.99</p>
+        <p>For longer stays.</p>
+        <a class="btn btn-quiet" href="#">Get 1 month</a>
+      </div>
+      <div class="plan reveal" style="--i:2;--rot:4deg" data-plan="year">
+        <div class="plan-name"><h3>1 Year</h3></div>
+        <p class="price" data-count="39.99">$39.99</p>
+        <p>Travel often? $3.33/mo.</p>
+        <a class="btn btn-quiet" href="#">Get 1 year</a>
+      </div>
+    </div>
+    <p class="plans-note reveal">Upgrade to a year within 7 days and your $2.99 counts toward it.</p>
+  </div>
+</section>
+
+<section class="block" aria-labelledby="feat-title">
+  <div class="wrap">
+    <div class="section-head reveal"><h2 id="feat-title">Every pass includes everything</h2></div>
+    <ul class="features">
+      <li class="reveal" style="--i:0"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 22 12a14 14 0 0 1-2.6 3.4M6.6 6.6A14 14 0 0 0 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></span><h3>No activity logs</h3><p>Audited by [AUDITOR].</p></li>
+      <li class="reveal" style="--i:1"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><h3>DNS leak protection</h3><p>Lookups stay inside the tunnel.</p></li>
+      <li class="reveal" style="--i:2"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><h3>Automatic switching</h3><p>Busy server? You move without noticing.</p></li>
+      <li class="reveal" style="--i:0"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M10 8.5v5l4-2.5zM8 21h8"/></svg></span><h3>Streaming-ready servers</h3><p>Smooth video in your hotel room.</p></li>
+      <li class="reveal" style="--i:1"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18h16"/><rect x="17" y="8" width="6" height="12" rx="1.5"/></svg></span><h3>[N] devices</h3><p>Phone and laptop on one pass.</p></li>
+      <li class="reveal" style="--i:2"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 8h18M8 21h8M12 17v4"/></svg></span><h3>iPhone, Windows, macOS</h3><p>Android on Google Play soon.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="proof-band" aria-labelledby="proof-title">
+  <div class="wrap">
+    <h2 id="proof-title" class="sr-only">Audit and ratings</h2>
+    <div class="proof">
+      <div class="reveal" style="--i:0"><strong>Audited no-log policy</strong><p>Report by [AUDITOR]</p></div>
+      <div class="reveal" style="--i:1"><strong>App Store [X.X] stars</strong><p>[N] ratings</p></div>
+      <figure class="reveal" style="--i:2">
+        <blockquote><p>“[Review from a verified traveller]”</p></blockquote>
+        <figcaption>[Name, country]</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div class="section-head reveal"><h2 id="faq-title">Travel questions</h2></div>
+    <div class="faq reveal" style="--i:1">
+      <details><summary>Does it work in [country]?</summary><div class="answer"><p>[Answer per destination page.]</p></div></details>
+      <details><summary>How do I change my VPN location?</summary><div class="answer"><p>Open the app, pick a country and tap connect. We choose the fastest server there.</p></div></details>
+      <details><summary>Does a VPN change my IP address?</summary><div class="answer"><p>Yes. Sites see the IP address of the RusVPN server, not yours.</p></div></details>
+      <details><summary>What happens when my week ends?</summary><div class="answer"><p>It stops. No charge, no renewal.</p></div></details>
+      <details><summary>How many devices can I use?</summary><div class="answer"><p>[N] devices on every plan.</p></div></details>
+      <details><summary>Can I try it first?</summary><div class="answer"><p>Yes, with the 7-day free trial or the free plan.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing on-night" id="closing" aria-labelledby="close-title">
+  <svg class="closing-route" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path id="closing-path" d="M-20 140 C 300 140, 420 20, 760 60 S 1200 150, 1460 30"/>
+  </svg>
+  <div class="wrap">
+    <h2 id="close-title" class="reveal">Pack a VPN with your passport.</h2>
+    <a class="btn reveal" style="--i:1" href="#plans">Get a week pass – $2.99</a>
+  </div>
+</section>
+</main>
+
+<footer class="on-night">
+  <div class="wrap">
+    <span>© 2026 RusVPN</span>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#">Best VPN for travel guide</a></li>
+        <li><a href="#">Privacy policy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const motion = document.documentElement.classList.contains("motion");
+const SVGNS = "http://www.w3.org/2000/svg";
+
+/* ---------- boarding pass ---------- */
+const cities = [
+  ["LON","London"],["NYC","New York"],["JKT","Jakarta"],["DPS","Bali"],["TYO","Tokyo"],
+  ["PAR","Paris"],["BER","Berlin"],["DXB","Dubai"],["BKK","Bangkok"],["SIN","Singapore"],
+  ["IST","Istanbul"],["SYD","Sydney"],["YTO","Toronto"],["MEX","Mexico City"],["SAO","São Paulo"]
+];
+// Wording per plan is copied from the plan cards in the wireframe.
+const plans = {
+  week:{fare:"$2.99",terms:"7 days, every feature. Ends on its own.",cta:"Get a week pass – $2.99"},
+  month:{fare:"$7.99",terms:"For longer stays.",cta:"Get 1 month"},
+  year:{fare:"$39.99",terms:"Travel often? $3.33/mo.",cta:"Get 1 year"}
+};
+function fill(sel, picked){ cities.forEach(([code,name]) => sel.add(new Option(name, code, false, code === picked))); }
+fill($("from"), "LON");
+fill($("to"), "DPS");
+const cityName = code => cities.find(c => c[0] === code)[1];
+
+// Plane flies along the arc on load and on every route change.
+const flight = $("flight"), arcDone = $("arc-done");
+const plane = document.createElementNS(SVGNS, "path");
+plane.setAttribute("class","plane");
+plane.setAttribute("d","M15 0c0-1-.8-1.6-1.6-1.6H8.2L3.6-9H1.4l2.4 7.4H-.8L-2.6-3.8h-2l1.2 3.8-1.2 3.8h2L-.8 1.6h4.6L1.4 9h2.2l4.6-7.4h5.2C14.2 1.6 15 1 15 0z");
+flight.appendChild(plane);
+const arcLen = arcDone.getTotalLength();
+arcDone.style.strokeDasharray = arcLen;
+function placePlane(t){
+  const p = arcDone.getPointAtLength(arcLen * t);
+  const q = arcDone.getPointAtLength(Math.min(arcLen, arcLen * t + 1));
+  const a = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+  plane.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${a}) scale(1.4)`);
+  arcDone.style.strokeDashoffset = arcLen * (1 - t);
+}
+let flightRaf;
+function fly(){
+  if (!motion) { placePlane(1); return; }
+  cancelAnimationFrame(flightRaf);
+  const start = performance.now(), dur = 1800;
+  const step = now => {
+    const k = Math.min(1, (now - start) / dur);
+    placePlane(k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2);
+    if (k < 1) flightRaf = requestAnimationFrame(step);
+  };
+  flightRaf = requestAnimationFrame(step);
+}
+placePlane(0);
+setTimeout(fly, motion ? 900 : 0);
+
+function updateRoute(){
+  const f = $("from").value, t = $("to").value;
+  $("from-code").textContent = f; $("from-city").textContent = cityName(f);
+  $("to-code").textContent = t;   $("to-city").textContent = cityName(t);
+  fly();
+}
+$("from").addEventListener("change", updateRoute);
+$("to").addEventListener("change", updateRoute);
+
+document.querySelectorAll('input[name="len"]').forEach(r => r.addEventListener("change", () => {
+  const p = plans[r.value];
+  const fare = $("fare");
+  fare.textContent = p.fare;
+  fare.classList.remove("bump"); void fare.offsetWidth; fare.classList.add("bump");
+  $("stub-terms").textContent = p.terms;
+  $("stub-cta").textContent = p.cta;
+  $("stub-note").hidden = r.value !== "week";
+  $("pass-status").textContent = `${p.fare}. ${p.terms}`;
+}));
+
+// Pass tilts toward the pointer (fine pointers only).
+const pass = $("pass"), hero = $("hero");
+if (motion && matchMedia("(pointer:fine)").matches) {
+  hero.addEventListener("pointermove", e => {
+    const r = pass.getBoundingClientRect();
+    const x = (e.clientX - (r.left + r.width / 2)) / r.width;
+    const y = (e.clientY - (r.top + r.height / 2)) / r.height;
+    pass.style.setProperty("--ry", (x * 5).toFixed(2) + "deg");
+    pass.style.setProperty("--rx", (-y * 4).toFixed(2) + "deg");
+  });
+  hero.addEventListener("pointerleave", () => { pass.style.setProperty("--ry","0deg"); pass.style.setProperty("--rx","0deg"); });
+}
+
+/* ---------- dot world map (rough continent outlines, lon/lat) ---------- */
+const lands = {
+  na:[[[-168,66],[-140,70],[-95,72],[-80,73],[-62,60],[-55,50],[-66,44],[-75,35],[-81,25],[-97,26],[-97,18],[-87,15],[-78,8],[-85,12],[-105,20],[-117,32],[-124,40],[-125,49],[-135,58],[-150,60],[-165,60]],
+      [[-55,82],[-25,82],[-20,70],[-42,60],[-55,68]]],
+  sa:[[[-78,8],[-60,10],[-50,0],[-35,-6],[-40,-22],[-48,-28],[-58,-38],[-65,-55],[-72,-50],[-72,-30],[-70,-18],[-81,-5],[-80,2]]],
+  eu:[[[-10,36],[-9,44],[-2,48],[-1,50],[5,54],[8,57],[5,62],[15,70],[30,71],[40,67],[45,55],[40,45],[28,41],[25,36],[15,38],[10,44],[3,43]],
+      [[-6,50],[2,51],[-2,57],[-5,58],[-6,54]]],
+  af:[[[-17,21],[-6,36],[10,37],[32,31],[35,28],[43,12],[51,12],[40,-5],[40,-15],[33,-27],[20,-35],[12,-18],[9,-2],[9,4],[-8,4],[-17,14]],
+      [[44,-13],[50,-15],[47,-25],[44,-22]]],
+  as:[[[45,55],[40,67],[60,70],[80,73],[100,77],[140,72],[170,68],[180,65],[160,58],[140,52],[135,43],[122,40],[122,30],[110,20],[105,10],[100,2],[98,15],[92,22],[80,15],[77,8],[72,20],[60,25],[57,22],[52,16],[43,12],[35,28],[36,37],[28,41],[40,45]],
+      [[95,5],[105,-6],[120,-9],[140,-8],[140,-2],[120,2],[110,2],[100,6]],
+      [[130,31],[140,35],[142,44],[140,41],[132,34]]],
+  oc:[[[114,-22],[122,-17],[130,-12],[137,-12],[142,-11],[146,-18],[153,-26],[150,-37],[140,-38],[132,-32],[115,-34]],
+      [[172,-34],[178,-38],[174,-41],[167,-46],[170,-44]]]
+};
+function inside(x, y, poly){
+  let c = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+function drawDots(svg, step, r, withRegions){
+  const frag = document.createDocumentFragment();
+  for (let lat = 80; lat >= -56; lat -= step) {
+    for (let lon = -178; lon <= 180; lon += step) {
+      let region = null;
+      for (const k in lands) if (lands[k].some(p => inside(lon, lat, p))) { region = k; break; }
+      if (!region) continue;
+      const c = document.createElementNS(SVGNS, "circle");
+      c.setAttribute("cx", (lon + 180).toFixed(1));
+      c.setAttribute("cy", (80 - lat).toFixed(1));
+      c.setAttribute("r", r);
+      if (withRegions) { c.dataset.region = region; c.style.setProperty("--d", Math.round((lon + 180) * 3)); }
+      frag.appendChild(c);
+    }
+  }
+  svg.appendChild(frag);
+}
+const map = $("map");
+drawDots(map, 3, 1.15, true);
+function showRegion(key){
+  map.querySelectorAll("circle").forEach(c => c.classList.toggle("hot", c.dataset.region === key));
+  document.querySelectorAll(".regions button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.region === key)));
+}
+document.querySelectorAll(".regions button").forEach(b => b.addEventListener("click", () => showRegion(b.dataset.region)));
+showRegion("eu");
+
+// Faint map behind the hero.
+const heroDots = $("hero-dots");
+heroDots.setAttribute("viewBox","0 0 360 140");
+heroDots.setAttribute("preserveAspectRatio","xMidYMax slice");
+drawDots(heroDots, 2.5, .7, false);
+heroDots.querySelectorAll("circle").forEach(c => c.setAttribute("fill","#7F95B8"));
+
+/* ---------- why: sticky story ---------- */
+const scene = $("scene"), tunnel = $("tunnel");
+scene.style.setProperty("--len", Math.ceil(tunnel.getTotalLength()));
+const dots = document.querySelectorAll(".story-dots span");
+const items = document.querySelectorAll(".story-item");
+let fixTimer;
+function setStory(i){
+  if (scene.dataset.state === String(i) && scene.classList.contains("fixed")) return;
+  scene.dataset.state = i;
+  scene.classList.remove("fixed");
+  clearTimeout(fixTimer);
+  fixTimer = setTimeout(() => scene.classList.add("fixed"), motion ? 700 : 0);
+  items.forEach((it, k) => it.classList.toggle("active", k === i));
+  dots.forEach((d, k) => d.classList.toggle("on", k === i));
+}
+setStory(0);
+
+/* ---------- FAQ: animated open/close ---------- */
+document.querySelectorAll(".faq details").forEach(d => {
+  const sum = d.querySelector("summary"), ans = d.querySelector(".answer");
+  sum.addEventListener("click", e => {
+    if (!motion || !ans.animate) return;
+    e.preventDefault();
+    if (d.open) {
+      const a = ans.animate([{height: ans.offsetHeight + "px"}, {height: "0px"}], {duration: 260, easing: "ease-out"});
+      a.onfinish = () => { d.open = false; };
+    } else {
+      d.open = true;
+      ans.animate([{height: "0px", opacity: 0}, {height: ans.offsetHeight + "px", opacity: 1}], {duration: 320, easing: "ease-out"});
+    }
+  });
+});
+
+/* ---------- count-up prices ---------- */
+function countUp(el){
+  const to = parseFloat(el.dataset.count), final = el.textContent, start = performance.now(), dur = 900;
+  const step = now => {
+    const k = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = k < 1 ? "$" + (to * e).toFixed(2) : final;
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/* ---------- scroll triggers ---------- */
+if (motion && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in");
+    e.target.querySelectorAll("[data-count]").forEach(countUp);
+    io.unobserve(e.target);
+  }), {rootMargin: "0px 0px -10% 0px", threshold: 0.12});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  const mapIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { map.classList.add("in"); mapIo.disconnect(); } }), {threshold: .3});
+  mapIo.observe(map);
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  map.classList.add("in");
+}
+document.addEventListener("focusin", e => { const r = e.target.closest(".reveal"); if (r) r.classList.add("in"); });
+
+const head = $("site-head"), bar = $("trip-bar");
+const stepsWrap = $("steps-wrap"), stepItems = document.querySelectorAll("#steps li");
+const closing = $("closing"), closingPath = $("closing-path");
+closingPath.style.setProperty("--len", Math.ceil(closingPath.getTotalLength()));
+const stage = $("pass-stage");
+let ticking = false;
+function onScroll(){
+  const vh = innerHeight, y = scrollY;
+  const max = document.documentElement.scrollHeight - vh;
+  bar.style.setProperty("--p", max > 0 ? (y / max).toFixed(4) : 0);
+
+  // header turns light once the dark hero is behind it
+  const heroBottom = hero.getBoundingClientRect().bottom;
+  const solid = heroBottom < 72;
+  head.classList.toggle("solid", solid);
+  head.classList.toggle("on-night", !solid);
+
+  if (motion) {
+    // pass drifts up a little as the hero scrolls away
+    pass.style.setProperty("--py", Math.min(0, -y * 0.06).toFixed(1) + "px");
+
+    // story: the item nearest the viewport centre drives the scene
+    let best = 0, bestD = Infinity;
+    items.forEach((it, k) => { const r = it.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - vh / 2); if (d < bestD) { bestD = d; best = k; } });
+    setStory(best);
+
+    // steps: route fills from 75% to 35% of viewport height
+    const sr = stepsWrap.getBoundingClientRect();
+    const s = Math.max(0, Math.min(1, (vh * .75 - sr.top) / (sr.height + vh * .4)));
+    stepsWrap.style.setProperty("--s", s.toFixed(3));
+    stepItems.forEach((li, k) => li.classList.toggle("reached", s >= k / (stepItems.length - 1) - .02));
+
+    // closing route draws while the section crosses the viewport
+    const cr = closing.getBoundingClientRect();
+    closing.style.setProperty("--c", Math.max(0, Math.min(1, (vh - cr.top) / (vh * .9))).toFixed(3));
+  }
+  ticking = false;
+}
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+addEventListener("resize", onScroll);
+if (!motion) { stepsWrap.style.setProperty("--s", 1); stepItems.forEach(li => li.classList.add("reached")); closing.style.setProperty("--c", 1); }
+onScroll();
+</script>
+</body>
+</html>
