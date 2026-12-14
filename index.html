@@ -338,8 +338,12 @@ html:not(.motion) .steps li .stop{border-color:var(--red)}
 
 /* ---------- closing ---------- */
 .closing{background:var(--night);color:#fff;margin-top:var(--pad);padding:var(--pad) 0 clamp(56px,7vw,96px);position:relative;overflow:hidden}
-.closing-route{position:absolute;left:0;right:0;top:40px;width:100%;height:160px;pointer-events:none}
-.closing-route path{fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:calc(var(--len) * (1 - var(--c,0)))}
+.closing-glow{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 100%);mask-image:linear-gradient(to bottom,#000 45%,transparent 100%);background:radial-gradient(clamp(360px,45vw,720px) circle at var(--gx,72%) var(--gy,35%),rgba(255,255,255,.16),rgba(255,255,255,.05) 40%,transparent 70%)}
+.motion .closing-glow{animation:glow-drift 14s ease-in-out infinite alternate}
+.closing.tracking .closing-glow{animation:none}
+@keyframes glow-drift{0%{--gx:20%;--gy:30%}50%{--gx:60%;--gy:70%}100%{--gx:85%;--gy:25%}}
+@property --gx{syntax:"<percentage>";inherits:true;initial-value:72%}
+@property --gy{syntax:"<percentage>";inherits:true;initial-value:35%}
 .closing .wrap{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
 .closing h2{max-width:14ch}
 .closing .btn{min-height:56px;padding:14px 28px}
@@ -723,9 +727,7 @@ footer :focus-visible{outline-color:var(--signal)}
 </section>
 
 <section class="closing on-night" id="closing" aria-labelledby="close-title">
-  <svg class="closing-route" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path id="closing-path" d="M-20 140 C 300 140, 420 20, 760 60 S 1200 150, 1460 30"/>
-  </svg>
+  <div class="closing-glow" aria-hidden="true"></div>
   <div class="wrap">
     <h2 id="close-title" class="reveal">Pack a VPN with your passport.</h2>
     <a class="btn reveal" style="--i:1" href="#plans" data-checkout="week">Get a week pass – $2.99</a>
@@ -1035,8 +1037,25 @@ document.addEventListener("focusin", e => { const r = e.target.closest(".reveal"
 
 const head = $("site-head");
 const stepsWrap = $("steps-wrap"), stepItems = document.querySelectorAll("#steps li");
-const closing = $("closing"), closingPath = $("closing-path");
-closingPath.style.setProperty("--len", Math.ceil(closingPath.getTotalLength()));
+const closing = $("closing"), glow = closing.querySelector(".closing-glow");
+// white glow eases toward the pointer; drifts on its own otherwise
+if (motion && matchMedia("(pointer:fine)").matches) {
+  let tx = 72, ty = 35, cx = 72, cy = 35, raf = 0;
+  const tick = () => {
+    cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+    glow.style.setProperty("--gx", cx.toFixed(2) + "%"); glow.style.setProperty("--gy", cy.toFixed(2) + "%");
+    raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .1 ? requestAnimationFrame(tick) : 0;
+  };
+  closing.addEventListener("pointerenter", () => {
+    const cs = getComputedStyle(glow); cx = parseFloat(cs.getPropertyValue("--gx")) || cx; cy = parseFloat(cs.getPropertyValue("--gy")) || cy;
+    closing.classList.add("tracking");
+  });
+  closing.addEventListener("pointermove", e => {
+    const r = closing.getBoundingClientRect();
+    tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100;
+    if (!raf) raf = requestAnimationFrame(tick);
+  });
+}
 const stage = $("pass-stage");
 let ticking = false;
 function onScroll(){
@@ -1063,15 +1082,12 @@ function onScroll(){
     stepsWrap.style.setProperty("--s", s.toFixed(3));
     stepItems.forEach((li, k) => li.classList.toggle("reached", s >= k / (stepItems.length - 1) - .02));
 
-    // closing route draws while the section crosses the viewport
-    const cr = closing.getBoundingClientRect();
-    closing.style.setProperty("--c", Math.max(0, Math.min(1, (vh - cr.top) / (vh * .9))).toFixed(3));
   }
   ticking = false;
 }
 addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
 addEventListener("resize", onScroll);
-if (!motion) { stepsWrap.style.setProperty("--s", 1); stepItems.forEach(li => li.classList.add("reached")); closing.style.setProperty("--c", 1); }
+if (!motion) { stepsWrap.style.setProperty("--s", 1); stepItems.forEach(li => li.classList.add("reached")); }
 onScroll();
 
 /* ---------- checkout ---------- */
