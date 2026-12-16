@@ -35,11 +35,12 @@ main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:c
 .card{background:var(--paper);border-radius:var(--r-lg);width:100%;max-width:560px;padding:clamp(24px,5vw,44px);box-shadow:0 1px 0 var(--rule),0 30px 60px -30px rgba(15,27,45,.25)}
 .motion .card{animation:rise .6s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
-.mail{width:64px;height:64px;border-radius:18px;background:var(--red);color:#fff;display:grid;place-items:center;margin-bottom:20px;position:relative}
+.intro{text-align:center}
+.mail{width:64px;height:64px;border-radius:18px;background:var(--red);color:#fff;display:grid;place-items:center;margin:0 auto 20px;position:relative}
 .mail i{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:var(--signal);color:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 3px var(--paper)}
 .kicker{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
 h1{margin:0;font-size:clamp(28px,5vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1.08}
-.lede{margin:12px 0 0;color:var(--slate);font-size:17px}
+.lede{margin:12px auto 0;color:var(--slate);font-size:17px;max-width:40ch}
 .lede strong{color:var(--ink);overflow-wrap:anywhere}
 
 /* order summary */
@@ -88,6 +89,7 @@ footer{padding:20px var(--gutter) 28px;text-align:center;font-size:13px;color:va
 
 <main>
   <section class="card" aria-labelledby="title">
+    <div class="intro">
     <div class="mail" aria-hidden="true">
       <svg width="30" height="30" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <i><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
@@ -95,6 +97,7 @@ footer{padding:20px var(--gutter) 28px;text-align:center;font-size:13px;color:va
     <p class="kicker" id="kicker">Payment confirmed</p>
     <h1 id="title">Check your email</h1>
     <p class="lede" id="lede">We sent your login and download link to <strong id="email">your email</strong>.</p>
+    </div>
 
     <dl class="summary" aria-label="Order summary">
       <dt>Plan</dt><dd id="s-plan">Week pass</dd>
