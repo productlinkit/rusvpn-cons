@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Checkout | RusVPN</title>
 <meta name="robots" content="noindex">
+<script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&display=swap">
@@ -201,13 +202,27 @@ form.addEventListener("submit", e => {
     err.hidden = false; email.setAttribute("aria-invalid", "true"); email.focus(); return;
   }
   const plan = form.querySelector('input[name="plan"]:checked').value;
-  pay.setAttribute("aria-busy", "true"); $("pay-label").textContent = "Processing…";
-  // hand the order to the confirmation page (sessionStorage keeps the email out of the URL)
-  const order = {plan, email: v, at: Date.now(), id: "RV-" + Math.random().toString(36).slice(2, 8).toUpperCase()};
-  try { sessionStorage.setItem("rusvpn-order", JSON.stringify(order)); } catch (x) {}
-  setTimeout(() => { location.href = "success.html"; }, 900);
+  const C = window.RUSVPN, link = C.stripeLinks[plan];
+  pay.setAttribute("aria-busy", "true");
+  $("pay-label").textContent = link ? "Opening secure payment…" : "Processing…";
+  C.track("begin_checkout", plan);
+  // the thank-you page reads the email from here (keeps it out of the URL)
+  try { sessionStorage.setItem("rusvpn-order", JSON.stringify({plan, email: v, at: Date.now()})); } catch (x) {}
+
+  let next;
+  if (link) {
+    // Stripe Payment Link: prefill the email, tag the session with the plan
+    const u = new URL(link);
+    u.searchParams.set("prefilled_email", v);
+    u.searchParams.set("client_reference_id", "rusvpn_" + plan);
+    next = u.href;
+  } else {
+    // demo mode: no Stripe link set for this plan yet
+    next = "thank-you.html?plan=" + plan + "&session_id=demo_" + Math.random().toString(36).slice(2, 10);
+  }
+  setTimeout(() => { location.href = next; }, link ? 400 : 900);   // short pause lets tags send
 });
-// back button from success.html: page comes back from cache, reset the button
+// back button from thank-you.html: page comes back from cache, reset the button
 addEventListener("pageshow", e => {
   if (e.persisted) { pay.removeAttribute("aria-busy"); setPlan(form.querySelector('input[name="plan"]:checked').value); }
 });

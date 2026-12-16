@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check your email | RusVPN</title>
+<title>Thank you | RusVPN</title>
 <meta name="robots" content="noindex">
+<script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300..800&display=swap">
@@ -95,8 +96,8 @@ footer{padding:20px var(--gutter) 28px;text-align:center;font-size:13px;color:va
       <i><svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
     </div>
     <p class="kicker" id="kicker">Payment confirmed</p>
-    <h1 id="title">Check your email</h1>
-    <p class="lede" id="lede">We sent your login and download link to <strong id="email">your email</strong>.</p>
+    <h1 id="title">Thank you!</h1>
+    <p class="lede" id="lede">Check your email. We sent your login and download link to <strong id="email">your inbox</strong>.</p>
     </div>
 
     <dl class="summary" aria-label="Order summary">
@@ -134,23 +135,37 @@ const PLANS = {
   month:{name:"1 Month",price:"$7.99",days:30},
   year:{name:"1 Year",price:"$39.99",days:365}
 };
-let order = null;
-try { order = JSON.parse(sessionStorage.getItem("rusvpn-order") || "null"); } catch (e) {}
+const q = new URLSearchParams(location.search);
+let saved = null;
+try { saved = JSON.parse(sessionStorage.getItem("rusvpn-order") || "null"); } catch (e) {}
+// Stripe sends ?plan=…&session_id=… back; the email comes from checkout (same tab)
+const plan = q.get("plan") || (saved && saved.plan);
+const txId = q.get("session_id");
 
-if (order && PLANS[order.plan]) {
-  const p = PLANS[order.plan];
-  $("email").textContent = order.email;
+if (plan && PLANS[plan]) {
+  const p = PLANS[plan];
+  if (saved && saved.email) $("email").textContent = saved.email;
   $("s-plan").textContent = p.name;
   $("s-total").textContent = p.price;
-  $("s-order").textContent = order.id;
-  const until = new Date(order.at); until.setDate(until.getDate() + p.days);
+  $("s-order").textContent = txId ? "RV-" + txId.replace(/[^a-z0-9]/gi, "").slice(-6).toUpperCase() : "–";
+  const until = new Date(); until.setDate(until.getDate() + p.days);
   $("s-until").textContent = until.toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"});
-  if (order.plan === "trial") {
+  if (plan === "trial") {
     $("kicker").textContent = "Free trial started";
     $("s-until-label").textContent = "Trial ends";
     $("s-total-label").textContent = "Charged today";
   }
-  document.title = `Check your email | RusVPN`;
+
+  // conversion: once per Stripe session, even if the page is reloaded
+  if (txId) {
+    const key = "rusvpn-tracked-" + txId;
+    let done = false;
+    try { done = localStorage.getItem(key) === "1"; } catch (e) {}
+    if (!done) {
+      window.RUSVPN.track(plan === "trial" ? "start_trial" : "purchase", plan, txId);
+      try { localStorage.setItem(key, "1"); } catch (e) {}
+    }
+  }
 } else {
   // opened directly, without a checkout
   document.querySelector(".summary").hidden = true;
