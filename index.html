@@ -401,29 +401,7 @@ footer :focus-visible{outline-color:var(--signal)}
 .sheet-x:hover{background:var(--mist);color:var(--ink)}
 .sheet-kicker{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
 .sheet-title{font-size:clamp(22px,4.4vw,28px);font-weight:800;letter-spacing:-.03em;margin:0 0 20px;padding-right:40px}
-.co-step{display:grid;gap:16px}
-.co-step[hidden],.co-err[hidden]{display:none}
 .sheet-title:focus{outline:none}
-.co-step .sheet-title{margin:0}
-.co-plans{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.co-plans label{cursor:pointer}
-.co-plans input{position:absolute;opacity:0;pointer-events:none}
-.co-plans span{display:flex;flex-direction:column;gap:2px;align-items:flex-start;padding:12px;border-radius:var(--r-sm);background:var(--mist);transition:background .2s,box-shadow .2s;height:100%;box-sizing:border-box}
-.co-plans b{font-size:13px;line-height:1.2}
-.co-plans em{font-style:normal;font-size:15px;font-weight:700}
-.co-plans input:checked + span{background:#fff;box-shadow:inset 0 0 0 2px var(--red)}
-.co-plans input:focus-visible + span{outline:3px solid var(--red);outline-offset:2px}
-.co-terms{margin:0;color:var(--slate);font-size:var(--fs-sm)}
-.co-field{display:grid;gap:6px;font-size:var(--fs-sm);font-weight:700}
-.co-field input{font:500 16px/1.2 var(--body);color:var(--ink);padding:14px 16px;border-radius:var(--r-sm);border:0;background:var(--mist);box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s,background .2s;width:100%;box-sizing:border-box}
-.co-field input:focus{outline:0;background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
-.co-field input[aria-invalid="true"]{box-shadow:inset 0 0 0 2px var(--red)}
-.co-err{color:var(--red);font-weight:600}
-.co-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:4px}
-.co-total strong{font-family:var(--display);font-size:28px;font-weight:800}
-.co-pay{width:100%}
-.co-pay[aria-busy="true"]{opacity:.7;pointer-events:none}
-.co-fine{margin:0;text-align:center;font-size:13px;color:var(--slate)}
 .info-text{color:var(--slate);display:grid;gap:12px}
 .info-text p{margin:0}
 .info-text a{color:var(--ink);font-weight:700}
@@ -432,7 +410,6 @@ footer :focus-visible{outline-color:var(--signal)}
   .sheet[open]{animation:sheet-up .35s var(--ease)}
   @keyframes sheet-up{from{transform:translateY(100%)}}
   .sheet-body{padding:28px 20px calc(24px + env(safe-area-inset-bottom))}
-  .co-plans{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){.sheet[open]{animation:none}}
 
@@ -543,7 +520,7 @@ footer :focus-visible{outline-color:var(--signal)}
       <ul>
         <li class="hide-sm"><a class="link" href="#plans">Pricing</a></li>
         <li class="hide-sm"><a class="link" href="#faq">FAQ</a></li>
-        <li><a class="btn" href="#plans" data-checkout="week">Get a week pass</a></li>
+        <li><a class="btn" href="checkout.html?plan=week" data-checkout="week">Get a week pass</a></li>
       </ul>
     </nav>
   </div>
@@ -609,8 +586,8 @@ footer :focus-visible{outline-color:var(--signal)}
         <div class="pass-stub">
           <p class="fare" id="fare">$2.99</p>
           <p class="stub-terms" id="stub-terms">7 days, every feature. Ends on its own.</p>
-          <a class="btn stub-cta" id="stub-cta" href="#plans" data-checkout="pass">Get a week pass – $2.99</a>
-          <a class="stub-alt" href="#plans" data-checkout="trial">Try free first</a>
+          <a class="btn stub-cta" id="stub-cta" href="checkout.html?plan=week" data-checkout="pass">Get a week pass – $2.99</a>
+          <a class="stub-alt" href="checkout.html?plan=trial" data-checkout="trial">Try free first</a>
           <p class="stub-note" id="stub-note">Ends on its own · No activity logs</p>
           <div class="barcode" aria-hidden="true"></div>
         </div>
@@ -752,19 +729,19 @@ footer :focus-visible{outline-color:var(--signal)}
         <div class="plan-name"><h3>Week pass</h3><span class="tag">For this trip</span></div>
         <p class="price" data-count="2.99">$2.99</p>
         <p>7 days, every feature. Ends on its own.</p>
-        <a class="btn" href="#plans" data-checkout="week">Get a week pass</a>
+        <a class="btn" href="checkout.html?plan=week" data-checkout="week">Get a week pass</a>
       </div>
       <div class="plan reveal" style="--i:1;--rot:2deg" data-plan="month">
         <div class="plan-name"><h3>1 Month</h3></div>
         <p class="price" data-count="7.99">$7.99</p>
         <p>For longer stays.</p>
-        <a class="btn btn-quiet" href="#plans" data-checkout="month">Get 1 month</a>
+        <a class="btn btn-quiet" href="checkout.html?plan=month" data-checkout="month">Get 1 month</a>
       </div>
       <div class="plan reveal" style="--i:2;--rot:4deg" data-plan="year">
         <div class="plan-name"><h3>1 Year</h3></div>
         <p class="price" data-count="39.99">$39.99</p>
         <p>Travel often? $3.33/mo.</p>
-        <a class="btn btn-quiet" href="#plans" data-checkout="year">Get 1 year</a>
+        <a class="btn btn-quiet" href="checkout.html?plan=year" data-checkout="year">Get 1 year</a>
       </div>
     </div>
     <p class="plans-note reveal">Upgrade to a year within 7 days and your $2.99 counts toward it.</p>
@@ -817,7 +794,7 @@ footer :focus-visible{outline-color:var(--signal)}
   <div class="closing-glow" aria-hidden="true"></div>
   <div class="wrap">
     <h2 id="close-title" class="reveal">Pack a VPN with your passport.</h2>
-    <a class="btn reveal" style="--i:1" href="#plans" data-checkout="week">Get a week pass – $2.99</a>
+    <a class="btn reveal" style="--i:1" href="checkout.html?plan=week" data-checkout="week">Get a week pass – $2.99</a>
   </div>
 </section>
 </main>
@@ -875,33 +852,6 @@ footer :focus-visible{outline-color:var(--signal)}
     </div>
   </div>
 </footer>
-
-<dialog class="sheet" id="checkout" aria-labelledby="co-title">
-  <form class="sheet-body" id="co-form" novalidate>
-    <button type="button" class="sheet-x" data-close aria-label="Close">
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <div class="co-step" data-step="form">
-      <p class="sheet-kicker">Checkout</p>
-      <h2 id="co-title" class="sheet-title">Choose your pass</h2>
-      <div class="co-plans" role="radiogroup" aria-label="Plan">
-        <label><input type="radio" name="co-plan" value="trial"><span><b>Free trial</b><em>$0</em></span></label>
-        <label><input type="radio" name="co-plan" value="week"><span><b>Week</b><em>$2.99</em></span></label>
-        <label><input type="radio" name="co-plan" value="month"><span><b>1 Month</b><em>$7.99</em></span></label>
-        <label><input type="radio" name="co-plan" value="year"><span><b>1 Year</b><em>$39.99</em></span></label>
-      </div>
-      <p class="co-terms" id="co-terms"></p>
-      <label class="co-field">
-        <span>Email</span>
-        <input type="email" id="co-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
-        <small class="co-err" id="co-err" hidden>Enter a valid email address.</small>
-      </label>
-      <div class="co-total"><span>Total today</span><strong id="co-total">$2.99</strong></div>
-      <button type="submit" class="btn co-pay" id="co-pay">Continue</button>
-      <p class="co-fine">Secure payment · No activity logs · Cancel anytime</p>
-    </div>
-  </form>
-</dialog>
 
 <dialog class="sheet" id="info" aria-labelledby="info-title">
   <div class="sheet-body">
@@ -981,7 +931,7 @@ document.querySelectorAll('input[name="len"]').forEach(r => r.addEventListener("
   fare.classList.remove("bump"); void fare.offsetWidth; fare.classList.add("bump");
   $("stub-terms").textContent = p.terms;
   $("stub-cta").textContent = p.cta;
-  $("stub-cta").dataset.plan = r.value;
+  $("stub-cta").href = "checkout.html?plan=" + r.value;
   $("stub-note").hidden = r.value !== "week";
   $("pass-status").textContent = `${p.fare}. ${p.terms}`;
 }));
@@ -1170,55 +1120,6 @@ addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimat
 addEventListener("resize", onScroll);
 if (!motion) { stepsWrap.style.setProperty("--s", 1); stepItems.forEach(li => li.classList.add("reached")); }
 onScroll();
-
-/* ---------- checkout ---------- */
-const coPlans = {
-  trial:{name:"Free trial",price:"$0",terms:"7 days free, every feature. Cancel anytime before it ends."},
-  week:{name:"Week pass",price:"$2.99",terms:"7 days, every feature. Ends on its own."},
-  month:{name:"1 Month",price:"$7.99",terms:"30 days, every feature. For longer stays."},
-  year:{name:"1 Year",price:"$39.99",terms:"12 months, every feature. $3.33/mo."}
-};
-const co = $("checkout"), coForm = $("co-form"), coEmail = $("co-email"), coErr = $("co-err"), coPay = $("co-pay");
-function coSet(plan){
-  const p = coPlans[plan];
-  coForm.querySelector(`input[name="co-plan"][value="${plan}"]`).checked = true;
-  $("co-terms").textContent = p.terms;
-  $("co-total").textContent = p.price;
-  coPay.textContent = plan === "trial" ? "Start free trial" : `Pay ${p.price}`;
-}
-function openCheckout(plan){
-  coSet(plan);
-  coErr.hidden = true; coEmail.removeAttribute("aria-invalid");
-  coPay.removeAttribute("aria-busy");
-  co.showModal();
-  if (matchMedia("(pointer:fine)").matches) coEmail.focus();
-}
-document.addEventListener("click", e => {
-  const t = e.target.closest("[data-checkout]");
-  if (!t) return;
-  e.preventDefault();
-  let plan = t.dataset.checkout;
-  if (plan === "pass") plan = t.dataset.plan || document.querySelector('input[name="len"]:checked')?.value || "week";
-  openCheckout(plan);
-});
-coForm.addEventListener("change", e => { if (e.target.name === "co-plan") coSet(e.target.value); });
-coEmail.addEventListener("input", () => { if (coEmail.getAttribute("aria-invalid")) { coErr.hidden = true; coEmail.removeAttribute("aria-invalid"); } });
-coForm.addEventListener("submit", e => {
-  e.preventDefault();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(coEmail.value.trim())) {
-    coErr.hidden = false; coEmail.setAttribute("aria-invalid", "true"); coEmail.focus(); return;
-  }
-  const plan = coForm.querySelector('input[name="co-plan"]:checked').value;
-  coPay.setAttribute("aria-busy", "true"); coPay.textContent = "Processing…";
-  // hand the order to the confirmation page (sessionStorage, so the email never sits in the URL)
-  const order = {plan, email: coEmail.value.trim(), at: Date.now(),
-    id: "RV-" + Math.random().toString(36).slice(2, 8).toUpperCase()};
-  try { sessionStorage.setItem("rusvpn-order", JSON.stringify(order)); } catch (e) {}
-  setTimeout(() => { location.href = "success.html"; }, 900);
-});
-
-// back button from success.html restores this page from cache: start clean
-addEventListener("pageshow", e => { if (e.persisted && co.open) { co.close(); coPay.removeAttribute("aria-busy"); coForm.reset(); } });
 
 /* ---------- info sheets (footer) ---------- */
 const infoCopy = {
