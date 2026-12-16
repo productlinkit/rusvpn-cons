@@ -424,7 +424,6 @@ footer :focus-visible{outline-color:var(--signal)}
 .co-pay{width:100%}
 .co-pay[aria-busy="true"]{opacity:.7;pointer-events:none}
 .co-fine{margin:0;text-align:center;font-size:13px;color:var(--slate)}
-.co-check{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff}
 .info-text{color:var(--slate);display:grid;gap:12px}
 .info-text p{margin:0}
 .info-text a{color:var(--ink);font-weight:700}
@@ -901,12 +900,6 @@ footer :focus-visible{outline-color:var(--signal)}
       <button type="submit" class="btn co-pay" id="co-pay">Continue</button>
       <p class="co-fine">Secure payment · No activity logs · Cancel anytime</p>
     </div>
-    <div class="co-step" data-step="done" hidden>
-      <div class="co-check" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <h2 class="sheet-title" tabindex="-1" id="co-done-title">You're all set</h2>
-      <p class="co-terms" id="co-done-text"></p>
-      <button type="button" class="btn" data-close>Done</button>
-    </div>
   </form>
 </dialog>
 
@@ -1186,7 +1179,6 @@ const coPlans = {
   year:{name:"1 Year",price:"$39.99",terms:"12 months, every feature. $3.33/mo."}
 };
 const co = $("checkout"), coForm = $("co-form"), coEmail = $("co-email"), coErr = $("co-err"), coPay = $("co-pay");
-const coStep = n => coForm.querySelectorAll(".co-step").forEach(el => el.hidden = el.dataset.step !== n);
 function coSet(plan){
   const p = coPlans[plan];
   coForm.querySelector(`input[name="co-plan"][value="${plan}"]`).checked = true;
@@ -1195,7 +1187,7 @@ function coSet(plan){
   coPay.textContent = plan === "trial" ? "Start free trial" : `Pay ${p.price}`;
 }
 function openCheckout(plan){
-  coStep("form"); coSet(plan);
+  coSet(plan);
   coErr.hidden = true; coEmail.removeAttribute("aria-invalid");
   coPay.removeAttribute("aria-busy");
   co.showModal();
@@ -1218,11 +1210,15 @@ coForm.addEventListener("submit", e => {
   }
   const plan = coForm.querySelector('input[name="co-plan"]:checked').value;
   coPay.setAttribute("aria-busy", "true"); coPay.textContent = "Processing…";
-  setTimeout(() => {
-    $("co-done-text").textContent = `Your ${coPlans[plan].name.toLowerCase()} is active. We sent your download link and login to ${coEmail.value.trim()}.`;
-    coStep("done"); $("co-done-title").focus();
-  }, 900);
+  // hand the order to the confirmation page (sessionStorage, so the email never sits in the URL)
+  const order = {plan, email: coEmail.value.trim(), at: Date.now(),
+    id: "RV-" + Math.random().toString(36).slice(2, 8).toUpperCase()};
+  try { sessionStorage.setItem("rusvpn-order", JSON.stringify(order)); } catch (e) {}
+  setTimeout(() => { location.href = "success.html"; }, 900);
 });
+
+// back button from success.html restores this page from cache: start clean
+addEventListener("pageshow", e => { if (e.persisted && co.open) { co.close(); coPay.removeAttribute("aria-busy"); coForm.reset(); } });
 
 /* ---------- info sheets (footer) ---------- */
 const infoCopy = {
